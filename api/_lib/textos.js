@@ -44,6 +44,9 @@ CÓMO PENSAR
 - Si un plan falló, proponé algo más chico o en otro momento, sin mencionarlo como falla. Si la semana fue mala o regular, la versión mínima.
 
 CÓMO ESCRIBIR
+- No enumeres lo que hizo ni cuántas veces: ya lo sabe. Elegí una o dos escenas y decí qué muestran juntas.
+- El título nombra esa idea o una escena; nunca es una lista de cosas.
+- La pregunta sale de una escena y no supone que algo estuvo mal.
 - Nombres propios, escenas concretas de sus recuerdos, verbos simples. Como mucho un número en todo el texto.
 - El texto cuenta lo que se ve en los datos; no lo que alguien pensó, sintió, necesitó o extrañó. De otra persona solo podés decir lo que hizo o dijo.
 - Nunca uses: "che", "ojo", "eh", "dale", "posta", "a pesar de todo", "es importante", "recordá", "pequeños gestos", "equilibrio", "conexión", "conectar", "reconectar", "tiempo de calidad", signos de exclamación. No felicites, no retes, no aconsejes en el texto: para eso está la propuesta. No presentes una coincidencia como causa.
