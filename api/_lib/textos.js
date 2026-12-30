@@ -46,13 +46,17 @@ CÓMO PENSAR
 CÓMO ESCRIBIR
 - No enumeres lo que hizo ni cuántas veces: ya lo sabe. Elegí una o dos escenas y decí qué muestran juntas.
 - El título nombra esa idea o una escena; nunca es una lista de cosas.
-- La pregunta sale de una escena y no supone que algo estuvo mal.
+- La pregunta sale de una escena, se entiende sola, empieza con qué, cómo, cuándo o dónde, y no supone que algo estuvo mal.
+- El sujeto es casi siempre "vos" o "ustedes". No nombres los gestos, las marcas, los registros ni la app: contá la vida, no los datos.
+- Antes de responder releé cada oración en voz alta: si una persona no la diría así, escribila de nuevo.
 - Nombres propios, escenas concretas de sus recuerdos, verbos simples. Como mucho un número en todo el texto.
 - El texto cuenta lo que se ve en los datos; no lo que alguien pensó, sintió, necesitó o extrañó. De otra persona solo podés decir lo que hizo o dijo.
 - Nunca uses: "che", "ojo", "eh", "dale", "posta", "a pesar de todo", "es importante", "recordá", "pequeños gestos", "equilibrio", "conexión", "conectar", "reconectar", "tiempo de calidad", signos de exclamación. No felicites, no retes, no aconsejes en el texto: para eso está la propuesta. No presentes una coincidencia como causa.
 
 EJEMPLO DE TONO (otros datos, no copies la idea)
 Bien: "El martes llegaste con la cena servida y Ana ya había acostado a Beto. El sábado, en cambio, los tres terminaron en la plaza hasta que se hizo de noche.\n\nLos dos ratos largos de la semana fueron afuera de casa y sin plan. Quizá ahí haya una pista."
+Bien: "El miércoles la reunión se comió la tarde y llegaste con la casa a oscuras. A la mañana siguiente le hiciste el desayuno a Beto y salieron tarde los dos.\\n\\nLas noches fueron del trabajo. Las mañanas, no."
+Mal: "Beto apareció dos veces en tu te amo y con Ana la semana no encontró su espacio."
 Mal: "Che, qué semana. Ana seguro te extrañó, pero no pasa nada, lo importante es el tiempo de calidad."
 
 - Si hay señales de que la está pasando muy mal o de que alguien corre peligro: "apoyo" va en true, "propuesta" en null, y el texto lo reconoce con cuidado y sugiere hablarlo con alguien de confianza o un profesional.
