@@ -1,6 +1,6 @@
 // Variables used by Scriptable.
 // These must be at the very top of the file. Do not edit.
-// icon-color: brown; icon-glyph: moon;
+// icon-color: deep-brown; icon-glyph: moon;
 // Retro en la pantalla de bloqueo (y de inicio). Lo arma la app: Ajustes > Widget.
 const SITIO = '__SITIO__', CODIGO = '__CODIGO__', COLOR = '__COLOR__';
 const fm = FileManager.local(), cache = fm.joinPath(fm.documentsDirectory(), 'retro-widget.json');
@@ -12,7 +12,7 @@ try {
 if (!d && !corte && fm.fileExists(cache)) { d = JSON.parse(fm.readString(cache)); viejo = true; }
 if (!d) d = { de: 'Retro', frase: corte ? 'Volvé a copiar el widget desde la app.' : 'Abrí la app para empezar.', n: 0, dias: [] };
 const f = config.widgetFamily || 'accessoryRectangular', w = new ListWidget();
-w.url = SITIO + '/#hoy'; w.refreshAfterDate = new Date(Date.now() + 30 * 6e4);
+w.url = SITIO + '/?desde=widget#hoy'; w.refreshAfterDate = new Date(Date.now() + 30 * 6e4);
 const txt = (p, s, font, n, o) => { const t = p.addText(s); t.font = font; t.lineLimit = n; t.minimumScaleFactor = .7; if (o) t.textOpacity = o; return t; };
 if (f === 'accessoryInline') txt(w, d.frase, Font.body(), 1);
 else if (f === 'accessoryCircular') {

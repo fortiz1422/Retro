@@ -78,6 +78,14 @@ export async function crear(codigo, email, clave) {
   let r; try { r = await fetch(`${SB}/functions/v1/alta`, { method: 'POST', headers: { apikey: PK, 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo, email, clave }) }); } catch { throw E('red'); }
   if (!r.ok) throw E((await r.json().catch(() => ({}))).error || 'servidor'); await entrar(email, clave);
 }
+export async function recupera(email) { const r = await fetch(`${SB}/auth/v1/recover?redirect_to=${encodeURIComponent(location.origin)}`, { method: 'POST', headers: { apikey: PK, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.trim().toLowerCase() }) }).catch(() => { throw E('red'); }); if (!r.ok) throw E(r.status === 429 ? 'mucho' : 'servidor'); }
+// El mail de recuperación vuelve con la sesión en la dirección. Devuelve true si había una.
+export async function vuelveDelMail() {
+  const q = new URLSearchParams(location.hash.slice(1)); if (q.get('type') !== 'recovery' || !q.get('access_token')) return false;
+  history.replaceState(null, '', '/'); const r = await fetch(`${SB}/auth/v1/user`, { headers: { apikey: PK, Authorization: 'Bearer ' + q.get('access_token') } }); if (!r.ok) return false; const u = await r.json();
+  if (D.user && D.user !== u.id) { D = { base: {}, pend: [], rev: 0 }; pend.clear(); }
+  D.user = u.id; ses = { access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), vence: Date.now() + (+q.get('expires_in') || 3600) * 1000, user: { id: u.id, email: u.email } }; pone('retro.sesion', ses); persiste(); nube.estado = 'al dia'; await sincroniza(); return true;
+}
 export function olvida() { ses = null; D = { base: {}, pend: [], rev: 0 }; pend.clear(); clearTimeout(reloj); pone('retro.sesion', null); pone('retro.datos', null); nube.estado = 'sin cuenta'; }
 export async function salir() { try { await sincroniza(); } catch {} const t = ses?.access_token; olvida(); if (t) fetch(`${SB}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: PK, Authorization: 'Bearer ' + t } }).catch(() => {}); }
 export async function cambiaClave(password) { const t = await token(); const r = await fetch(`${SB}/auth/v1/user`, { method: 'PUT', headers: { apikey: PK, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) }).catch(() => { throw E('red'); }); if (!r.ok) throw E('servidor'); }

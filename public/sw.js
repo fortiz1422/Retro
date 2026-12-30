@@ -1,4 +1,4 @@
-const V = 'retro-1', BASE = ['/', '/estilo.css', '/app.js', '/motor.js', '/nube.js', '/manifest.webmanifest', '/f/titulo.woff2', '/f/texto.woff2', '/i/192.png'];
+const V = 'retro-2', BASE = ['/', '/estilo.css', '/app.js', '/motor.js', '/nube.js', '/manifest.webmanifest', '/f/titulo.woff2', '/f/texto.woff2', '/i/192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 // Red primero, para que una versión nueva llegue sola; si no hay señal o tarda, lo guardado.
