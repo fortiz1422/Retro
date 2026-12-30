@@ -53,6 +53,10 @@ export function propuesta(ps, propios = []) {
   return r;
 }
 
+// Cuando alguien escribe que la está pasando muy mal, no hay frases ingeniosas ni tareas: siempre lo mismo, con o sin IA.
+export const alarma = s => /suicid|matarme|quitarme la vida|(no (quiero|tengo ganas de|vale la pena)( seguir)? vivi(r|endo))|sin m[ií] estar[ií]an|mejor sin m[ií]|hacerme daño|lastimarme|(me quiero|quisiera|ganas de) morir(me)?\b(?! de )|desaparecer para siempre|no le (encuentro|veo) (el )?sentido a (nada|la vida|vivir)/i.test(s || '');
+export const CUIDADO = { ti: 'Gracias por contarlo', tx: 'Lo que escribiste suena muy pesado para llevarlo en soledad. Esta semana no hay nada que cumplir acá.\n\n¿Hay alguien de confianza a quien puedas escribirle ahora y contarle cómo estás?', q: '', ap: [], pr: null, fr: {}, apoyo: true, ia: true };
+
 export const vacio = t => ({ yo: { start: t, tono: 'ladrillo' }, ps: [], gs: [], marks: [], saltos: [], dia: [], mem: [], planes: [], closes: [] });
 
 export function motor(leer, dia) {
@@ -130,6 +134,7 @@ export function motor(leer, dia) {
 
   // Versión simple, sin IA.
   function regla(c) {
+    if (alarma(c.n) || S.dia.some(x => x.d >= c.w && x.d <= c.w + 6 && alarma(x.t))) return { ...CUIDADO };
     const e = Math.min(c.w + 6, hoy()), sal = g => c.va?.[g.id] === 2, ds = DK.filter(d => activos().some(g => g.d === d && !sal(g)));
     const l = ds.map(d => [d, luzD(d, e)]).sort((a, b) => a[1] - b[1]);
     if (!l.length) return { ti: 'Una semana anotada', tx: 'Ya queda en tu historia.', q: '', ap: [], pr: null, ia: false };
