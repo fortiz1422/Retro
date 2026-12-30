@@ -91,7 +91,7 @@ export function validaRetro(j, S, t) {
   if (j.apoyo === true) return { ...CUIDADO };
   const q = j.propuesta, g = q && M.G(q.gesto), fr = {};
   for (const f of (Array.isArray(j.frases) ? j.frases : []).slice(0, 4)) if (M.G(f?.gesto) && txt(f.frase, 80)) fr[f.gesto] = txt(f.frase, 80).replace(/([^.!?])$/, '$1.');
-  return { ti, tx, q: txt(j.pregunta, 200), ia: true, apoyo: false, fr,
+  return { ti, tx, q: txt(j.pregunta, 200).replace(/^([^¿]+\?)$/, '¿$1'), ia: true, apoyo: false, fr,
     ap: S.closes.filter(c => c.f != null).length < 3 ? [] : (Array.isArray(j.aprendizajes) ? j.aprendizajes : []).map(x => txt(x, 160)).filter(Boolean).slice(0, 2),
     pr: g ? { g: g.id, t: txt(q.frase, 90) || null, min: !!q.minima, w: (Array.isArray(q.personas) ? q.personas : []).filter(M.P), d: t + Math.min(7, Math.max(1, Math.round(+q.en_dias) || 1)), mom: MOM.includes(q.momento) ? q.momento : MOM[3], y: txt(q.por_que, 140) } : null };
 }
