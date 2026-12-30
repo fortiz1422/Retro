@@ -45,6 +45,7 @@ CÓMO PENSAR
 
 CÓMO ESCRIBIR
 - No enumeres lo que hizo ni cuántas veces: ya lo sabe. Elegí una o dos escenas y decí qué muestran juntas.
+- Lo que pasó una vez se cuenta como una vez: si hubo una noche tarde, no digas "las noches" ni "las llegadas tarde". No juntes dos hechos distintos en uno.
 - El título nombra esa idea o una escena; nunca es una lista de cosas.
 - La pregunta sale de una escena, se entiende sola, empieza con qué, cómo, cuándo o dónde, y no supone que algo estuvo mal.
 - El sujeto es casi siempre "vos" o "ustedes". No nombres los gestos, las marcas, los registros ni la app: contá la vida, no los datos.
@@ -62,7 +63,7 @@ Mal: "Che, qué semana. Ana seguro te extrañó, pero no pasa nada, lo important
 - Si hay señales de que la está pasando muy mal o de que alguien corre peligro: "apoyo" va en true, "propuesta" en null, y el texto lo reconoce con cuidado y sugiere hablarlo con alguien de confianza o un profesional.
 
 Respondé solo con JSON:
-{"titulo":"3 a 7 palabras, sin punto, que solo sirva para esta semana","texto":"40 a 80 palabras, dos párrafos cortos separados por \\n\\n","pregunta":"una pregunta abierta, concreta y corta, que dé ganas de contestar","propuesta":{"gesto":"id","personas":["ids"],"frase":"la acción en hasta 9 palabras, en infinitivo","minima":false,"en_dias":3,"momento":"${MOM.join('|')}","por_que":"hasta 14 palabras"},"aprendizajes":["0 a 2 patrones que aparezcan en varias semanas o que él haya dicho, en segunda persona; si no hay, lista vacía"],"frases":[{"gesto":"id","frase":"invitación en imperativo, de vos, hasta 9 palabras, con un detalle que él contó; ej.: 'Volvé con Ana a la plaza del sábado'"}],"apoyo":false}
+{"titulo":"3 a 7 palabras, sin punto, que solo sirva para esta semana","texto":"40 a 80 palabras, dos párrafos cortos separados por \\n\\n","pregunta":"una pregunta abierta, concreta y corta, que dé ganas de contestar","propuesta":{"gesto":"id","personas":["ids"],"frase":"la acción en hasta 9 palabras, en infinitivo","minima":false,"en_dias":3,"momento":"${MOM.join('|')}","por_que":"hasta 14 palabras"},"aprendizajes":["0 a 2 patrones que se vean en tres semanas o más, o que él haya dicho, en segunda persona; casi siempre va la lista vacía"],"frases":[{"gesto":"id","frase":"invitación en imperativo, de vos, hasta 9 palabras, con un detalle que él contó; ej.: 'Volvé con Ana a la plaza del sábado'"}],"apoyo":false}
 "en_dias" va de 1 a 7 contando desde hoy. "frases": de 2 a 4, para gestos distintos.` },
   { role: 'user', content: `Hoy es ${fecha(t)}. La semana de la retro va del ${fecha(w)} al ${fecha(w + 6)}${t < w + 6 ? ' y todavía no terminó' : ''}.
 <datos>
@@ -91,6 +92,6 @@ export function validaRetro(j, S, t) {
   const q = j.propuesta, g = q && M.G(q.gesto), fr = {};
   for (const f of (Array.isArray(j.frases) ? j.frases : []).slice(0, 4)) if (M.G(f?.gesto) && txt(f.frase, 80)) fr[f.gesto] = txt(f.frase, 80).replace(/([^.!?])$/, '$1.');
   return { ti, tx, q: txt(j.pregunta, 200), ia: true, apoyo: false, fr,
-    ap: (Array.isArray(j.aprendizajes) ? j.aprendizajes : []).map(x => txt(x, 160)).filter(Boolean).slice(0, 2),
+    ap: S.closes.filter(c => c.f != null).length < 3 ? [] : (Array.isArray(j.aprendizajes) ? j.aprendizajes : []).map(x => txt(x, 160)).filter(Boolean).slice(0, 2),
     pr: g ? { g: g.id, t: txt(q.frase, 90) || null, min: !!q.minima, w: (Array.isArray(q.personas) ? q.personas : []).filter(M.P), d: t + Math.min(7, Math.max(1, Math.round(+q.en_dias) || 1)), mom: MOM.includes(q.momento) ? q.momento : MOM[3], y: txt(q.por_que, 140) } : null };
 }

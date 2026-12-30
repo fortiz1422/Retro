@@ -23,7 +23,7 @@ export async function pregunta(req, modelos, mensajes, max, piensa) {
   const clave = req.headers['x-vercel-oidc-token'] || process.env.AI_GATEWAY_API_KEY; let ultimo;
   for (const model of modelos) {
     try {
-      const r = await fetch((process.env.RETRO_IA || 'https://ai-gateway.vercel.sh') + '/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(25000), headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages: mensajes, max_tokens: max, reasoning: { max_tokens: piensa }, providerOptions: { gateway: { disallowPromptTraining: true } } }) });
+      const r = await fetch((process.env.RETRO_IA || 'https://ai-gateway.vercel.sh') + '/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(25000), headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages: mensajes, max_tokens: max, temperature: 0.6, reasoning: { max_tokens: piensa }, providerOptions: { gateway: { disallowPromptTraining: true } } }) });
       if (!r.ok) { ultimo = `${model} ${r.status}`; console.error('ia', ultimo); continue; }
       const t = (await r.json()).choices?.[0]?.message?.content || '', j = leeJSON(t);
       if (j) return j; ultimo = model + ' sin json'; console.error('ia', ultimo);
